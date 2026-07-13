@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AP Custom PCs — AM4 Build Configurator</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          sans: ['"Inter"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #020617;
+    background-image:
+      radial-gradient(rgba(148,163,184,0.10) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend { padding: 0; width: 100%; }
+  ::-webkit-scrollbar { width: 10px; }
+  ::-webkit-scrollbar-track { background: #020617; }
+  ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+
+<body class="min-h-screen font-sans text-slate-100 antialiased">
+
+  <!-- Ambient glow -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-56 left-1/2 -translate-x-1/2 w-[900px] h-[900px] bg-indigo-600/10 blur-3xl rounded-full"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/75 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-indigo-400 to-indigo-600 flex items-center justify-center font-display font-bold text-sm shadow-lg shadow-indigo-500/20">AP</div>
+        <div class="leading-tight">
+          <p class="js-biz-name font-display font-semibold tracking-tight text-base sm:text-lg">AP Custom PCs</p>
+          <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-slate-500">AM4 Build Studio · Hungary</p>
+        </div>
+      </div>
+      <a href="#" target="_blank" rel="noopener" class="js-ig-link group inline-flex items-center gap-2 rounded-full border border-slate-700 hover:border-indigo-400 bg-slate-900/60 hover:bg-indigo-500/10 px-3.5 py-2 sm:px-4 transition-colors">
+        <svg class="h-4 w-4 text-slate-300 group-hover:text-indigo-300 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1"/>
+        </svg>
+        <span class="hidden sm:inline text-sm font-medium text-slate-200 group-hover:text-white">Message us</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 lg:pb-16">
+
+    <!-- Intro -->
+    <section class="pt-10 sm:pt-14 pb-8 sm:pb-10">
+      <p class="font-mono text-xs tracking-[0.25em] text-indigo-400 uppercase mb-3">AM4 Platform · Curated Configurator</p>
+      <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight max-w-2xl">Build your rig. Three tiers, two real choices each, zero decision fatigue.</h1>
+      <p class="mt-3 text-slate-400 max-w-xl text-sm sm:text-base">Every part below is hand-picked and proven on the AM4 platform. Pick a tier, pick your GPU, pick your look — we'll handle the rest.</p>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-8 lg:gap-10 items-start">
+
+      <!-- Left: configurator steps -->
+      <div class="space-y-12 order-2 lg:order-1">
+
+        <!-- Step 1: Tier -->
+        <fieldset>
+          <p class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase mb-1.5">Step 1</p>
+          <legend class="font-display text-xl sm:text-2xl font-semibold mb-1">Choose your tier</legend>
+          <p class="text-sm text-slate-500 mb-5">The foundation of your build — CPU, RAM, storage and PSU.</p>
+          <div id="tierOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </fieldset>
+
+        <!-- Step 2: GPU -->
+        <fieldset>
+          <p class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase mb-1.5">Step 2</p>
+          <legend class="font-display text-xl sm:text-2xl font-semibold mb-1">Choose your graphics card</legend>
+          <p class="text-sm text-slate-500 mb-5">Drives how far your build carries you at 1080p and beyond.</p>
+          <div id="gpuOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+        </fieldset>
+
+        <!-- Step 3: Style -->
+        <fieldset>
+          <p class="font-mono text-xs tracking-[0.2em] text-slate-500 uppercase mb-1.5">Step 3</p>
+          <legend class="font-display text-xl sm:text-2xl font-semibold mb-1">Choose your look</legend>
+          <p class="text-sm text-slate-500 mb-5">Same internals, two very different personalities.</p>
+          <div id="styleOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+        </fieldset>
+
+      </div>
+
+      <!-- Right: sticky live summary / ticket -->
+      <aside id="summaryCard" class="order-1 lg:order-2 lg:sticky lg:top-24 rounded-2xl border border-slate-800 bg-slate-900/50 backdrop-blur p-5 sm:p-6">
+
+        <!-- Builder view -->
+        <div id="builderView">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <p class="font-mono text-[11px] tracking-[0.25em] text-indigo-400 uppercase">Live build sheet</p>
+              <p id="rowTierName" class="font-display text-lg font-semibold mt-0.5">—</p>
+              <p class="text-xs text-slate-500 mt-0.5">Base <span id="rowTierPrice" class="font-mono">—</span></p>
+            </div>
+            <span class="relative flex h-2.5 w-2.5 mt-1" aria-hidden="true">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500"></span>
+            </span>
+          </div>
+
+          <dl class="font-mono text-sm divide-y divide-slate-800 border-y border-slate-800">
+            <div class="flex justify-between py-2.5">
+              <dt class="text-slate-500">CPU</dt><dd id="rowCpu" class="text-slate-200">—</dd>
+            </div>
+            <div class="flex justify-between py-2.5">
+              <dt class="text-slate-500">RAM</dt><dd id="rowRam" class="text-slate-200">—</dd>
+            </div>
+            <div class="flex justify-between py-2.5">
+              <dt class="text-slate-500">Storage</dt><dd id="rowStorage" class="text-slate-200">—</dd>
+            </div>
+            <div class="flex justify-between py-2.5">
+              <dt class="text-slate-500">PSU</dt><dd id="rowPsu" class="text-slate-200">—</dd>
+            </div>
+            <div class="flex justify-between py-2.5 border-l-2 border-indigo-500 pl-3 -ml-0.5">
+              <dt class="text-indigo-300">GPU</dt>
+              <dd class="text-right">
+                <span id="rowGpu" class="block text-slate-100">—</span>
+                <span id="rowGpuDelta" class="block text-[11px] text-slate-500">—</span>
+              </dd>
+            </div>
+            <div class="flex justify-between py-2.5 border-l-2 border-indigo-500 pl-3 -ml-0.5">
+              <dt class="text-indigo-300">Case &amp; style</dt>
+              <dd class="text-right">
+                <span id="rowStyle" class="block text-slate-100">—</span>
+                <span id="rowStyleDelta" class="block text-[11px] text-slate-500">—</span>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="flex items-end justify-between mt-5 mb-6">
+            <span class="text-xs uppercase tracking-widest text-slate-500">Total</span>
+            <span id="totalPrice" class="font-mono text-3xl font-semibold text-indigo-300">—</span>
+          </div>
+
+          <button id="generateBtn" type="button" class="w-full rounded-xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] transition-all py-3.5 font-semibold tracking-wide shadow-lg shadow-indigo-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+            Generate Order Ticket
+          </button>
+          <p class="text-center text-xs text-slate-500 mt-3">No payment now — this just creates your ticket code.</p>
+        </div>
+
+        <!-- Ticket / order summary view -->
+        <div id="ticketView" class="hidden">
+          <p class="font-mono text-[11px] tracking-[0.25em] text-indigo-400 uppercase mb-1">Ticket generated</p>
+          <p class="text-slate-400 text-sm mb-5">Save this code — you'll send it to us on Instagram.</p>
+
+          <div class="rounded-xl border border-dashed border-indigo-500/50 bg-indigo-500/5 px-4 py-5 text-center mb-4">
+            <p id="ticketCode" class="font-mono text-lg sm:text-xl font-bold tracking-[0.12em] text-indigo-200 break-all">—</p>
+          </div>
+
+          <button id="copyBtn" type="button" class="w-full rounded-xl border border-slate-700 hover:border-indigo-400 hover:bg-indigo-500/10 transition-colors py-2.5 font-medium text-sm mb-6 inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <span id="copyBtnLabel">Copy ticket code</span>
+          </button>
+
+          <dl class="font-mono text-xs sm:text-sm divide-y divide-slate-800 border-y border-slate-800 mb-5">
+            <div class="flex justify-between py-2"><dt class="text-slate-500">Tier</dt><dd id="ticketTier" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">CPU</dt><dd id="ticketCpu" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">RAM</dt><dd id="ticketRam" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">Storage</dt><dd id="ticketStorage" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">PSU</dt><dd id="ticketPsu" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">GPU</dt><dd id="ticketGpu" class="text-slate-200 text-right">—</dd></div>
+            <div class="flex justify-between py-2"><dt class="text-slate-500">Style</dt><dd id="ticketStyle" class="text-slate-200 text-right">—</dd></div>
+          </dl>
+
+          <div class="flex items-end justify-between mb-6">
+            <span class="text-xs uppercase tracking-widest text-slate-500">Total due at build start</span>
+            <span id="ticketTotal" class="font-mono text-2xl font-semibold text-indigo-300">—</span>
+          </div>
+
+          <div class="rounded-xl bg-slate-950/60 border border-slate-800 p-4 mb-5">
+            <p class="text-xs uppercase tracking-widest text-slate-500 mb-3">Next steps</p>
+            <ol class="space-y-3 text-sm text-slate-300">
+              <li class="flex gap-2.5">
+                <span class="shrink-0 h-5 w-5 grid place-items-center rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-mono font-semibold">1</span>
+                <span>Copy the ticket code above.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="shrink-0 h-5 w-5 grid place-items-center rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-mono font-semibold">2</span>
+                <span>Open our Instagram profile, <span class="js-ig-handle text-slate-200">@almi_pk</span>.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="shrink-0 h-5 w-5 grid place-items-center rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-mono font-semibold">3</span>
+                <span>Send the code via DM.</span>
+              </li>
+              <li class="flex gap-2.5">
+                <span class="shrink-0 h-5 w-5 grid place-items-center rounded-full bg-indigo-500/20 text-indigo-300 text-[11px] font-mono font-semibold">4</span>
+                <span>We'll reply with a manual invoice — complete the bank transfer to kick off your build.</span>
+              </li>
+            </ol>
+          </div>
+
+          <a href="#" target="_blank" rel="noopener" class="js-ig-link w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] transition-all py-3.5 font-semibold tracking-wide shadow-lg shadow-indigo-500/20 mb-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/>
+            </svg>
+            <span>Open Instagram &amp; send code</span>
+          </a>
+          <button id="resetBtn" type="button" class="w-full text-center text-sm text-slate-500 hover:text-slate-300 py-2 transition-colors">Start a new build</button>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- Mobile sticky bar -->
+  <div class="lg:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-800 bg-slate-950/90 backdrop-blur px-4 py-3 flex items-center justify-between gap-4">
+    <div>
+      <p class="text-[10px] uppercase tracking-widest text-slate-500">Total</p>
+      <p id="mobileTotal" class="font-mono text-lg font-semibold text-indigo-300">—</p>
+    </div>
+    <button id="mobileReviewBtn" type="button" class="rounded-xl bg-indigo-500 hover:bg-indigo-400 active:scale-[0.98] transition-all px-5 py-2.5 text-sm font-semibold">Review build</button>
+  </div>
+
+  <footer class="border-t border-slate-800/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 text-center sm:text-left">
+      <p>© 2026 <span class="js-biz-name">AP Custom PCs</span>. Custom AM4 builds, assembled by hand in Hungary.</p>
+      <p>Prices shown in HUF · Final invoice sent manually after order confirmation.</p>
+    </div>
+  </footer>
+
+<script>
+/* ============================================================
+   AP CUSTOM PCS — CONFIGURATION
+   Edit prices, part names, and specs here. Everything on the
+   page (option cards, live summary, ticket code) reads from
+   this object, so this is the only place you need to change.
+   Prices are in HUF (whole forints, no decimals).
+   ============================================================ */
+const CONFIG = {
+
+  business: {
+    name: "AP Custom PCs",
+    instagramUrl: "https://instagram.com/almi_pk",
+    instagramHandle: "@almi_pk"
+  },
+
+  currency: {
+    locale: "hu-HU",
+    code: "HUF"
+  },
+
+  // Baseline build tiers. "code" is the short string used in the ticket.
+  tiers: {
+    budget: {
+      name: "Budget Tier",
+      code: "BUD",
+      tagline: "Solid everyday performance",
+      cpu: "Ryzen 5 5500",
+      ram: "16GB RAM",
+      storage: "512GB SSD",
+      psu: "500W PSU",
+      price: 125000
+    },
+    midrange: {
+      name: "Mid-Range Tier",
+      code: "MID",
+      tagline: "The 1080p gaming sweet spot",
+      recommended: true,
+      cpu: "Ryzen 5 5600",
+      ram: "16GB RAM",
+      storage: "1TB SSD",
+      psu: "600W PSU",
+      price: 155000
+    },
+    premium: {
+      name: "Premium Mid-Range Tier",
+      code: "PMR",
+      tagline: "Room to grow into 1440p",
+      cpu: "Ryzen 7 5700X",
+      ram: "32GB RAM",
+      storage: "1TB SSD",
+      psu: "700W PSU",
+      price: 195000
+    }
+  },
+
+  // GPU choice. "price" is the amount ADDED to the tier's base price.
+  gpus: {
+    gtx1660: {
+      name: "GTX 1660 Super",
+      code: "1660",
+      tagline: "Reliable 1080p gaming",
+      price: 0
+    },
+    rtx3060: {
+      name: "RTX 3060 12GB",
+      code: "3060",
+      tagline: "Confident 1080p, capable 1440p",
+      price: 25000
+    },
+    rtx3060ti: {
+      name: "RTX 3060 Ti",
+      code: "3060TI",
+      tagline: "The 1440p workhorse",
+      price: 45000
+    }
+  },
+
+  // Case & aesthetics choice. "price" is added on top of tier + GPU.
+  styles: {
+    stealth: {
+      name: "Minimalist Stealth Black",
+      code: "BLK",
+      tagline: "Clean lines, matte finish, no lights",
+      price: 0
+    },
+    rgb: {
+      name: "Gamer's Edition",
+      code: "RGB",
+      tagline: "Dynamic RGB with a tempered glass panel",
+      price: 5000
+    }
+  }
+};
+/* ============================================================
+   END CONFIGURATION — nothing below this line needs editing
+   to change prices or part names.
+   ============================================================ */
+
+function formatHUF(amount) {
+  return new Intl.NumberFormat(CONFIG.currency.locale, {
+    style: "currency",
+    currency: CONFIG.currency.code,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+  }).format(amount);
+}
+
+function formatDelta(amount) {
+  return amount === 0 ? "Included" : `+ ${formatHUF(amount)}`;
+}
+
+function checkIcon(extraClass) {
+  return `<svg class="h-3.5 w-3.5 ${extraClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
+  </svg>`;
+}
+
+function optionCardClasses() {
+  return "h-full rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition-all duration-200 " +
+    "hover:border-slate-700 hover:-translate-y-0.5 " +
+    "group-has-[:checked]:border-indigo-500 group-has-[:checked]:bg-indigo-500/[0.06] " +
+    "group-has-[:checked]:shadow-lg group-has-[:checked]:shadow-indigo-500/10 " +
+    "group-has-[:focus-visible]:ring-2 group-has-[:focus-visible]:ring-indigo-400 " +
+    "group-has-[:focus-visible]:ring-offset-2 group-has-[:focus-visible]:ring-offset-slate-950";
+}
+
+function badgeMarkup() {
+  return `<span class="shrink-0 grid place-items-center h-6 w-6 rounded-full border border-slate-700 group-has-[:checked]:bg-indigo-500 group-has-[:checked]:border-indigo-500 transition-colors">
+    ${checkIcon("text-slate-600 group-has-[:checked]:text-white transition-colors")}
+  </span>`;
+}
+
+function renderTierOptions() {
+  const wrap = document.getElementById("tierOptions");
+  wrap.innerHTML = Object.entries(CONFIG.tiers).map(([key, t], i) => `
+    <label class="group relative block cursor-pointer h-full">
+      ${t.recommended ? `<span class="absolute -top-2.5 left-4 z-10 text-[10px] font-semibold tracking-wide bg-indigo-500 text-white px-2 py-0.5 rounded-full">RECOMMENDED</span>` : ""}
+      <input type="radio" name="tier" value="${key}" ${i === 0 ? "checked" : ""} class="sr-only">
+      <div class="${optionCardClasses()}">
+        <div class="flex items-start justify-between gap-2 mb-3">
+          <div>
+            <p class="font-display font-semibold text-slate-100">${t.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${t.tagline}</p>
+          </div>
+          ${badgeMarkup()}
+        </div>
+        <ul class="space-y-1.5 text-xs text-slate-400 font-mono mb-4">
+          <li>${t.cpu}</li>
+          <li>${t.ram}</li>
+          <li>${t.storage}</li>
+          <li>${t.psu}</li>
+        </ul>
+        <p class="font-mono font-semibold text-indigo-300">${formatHUF(t.price)}</p>
+      </div>
+    </label>
+  `).join("");
+}
+
+function renderGpuOptions() {
+  const wrap = document.getElementById("gpuOptions");
+  wrap.innerHTML = Object.entries(CONFIG.gpus).map(([key, g], i) => `
+    <label class="group relative block cursor-pointer h-full">
+      <input type="radio" name="gpu" value="${key}" ${i === 0 ? "checked" : ""} class="sr-only">
+      <div class="${optionCardClasses()} flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <p class="font-display font-semibold text-slate-100">${g.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${g.tagline}</p>
+          </div>
+          ${badgeMarkup()}
+        </div>
+        <p class="font-mono font-semibold ${g.price === 0 ? "text-slate-400" : "text-indigo-300"}">${formatDelta(g.price)}</p>
+      </div>
+    </label>
+  `).join("");
+}
+
+function renderStyleOptions() {
+  const wrap = document.getElementById("styleOptions");
+  wrap.innerHTML = Object.entries(CONFIG.styles).map(([key, s], i) => `
+    <label class="group relative block cursor-pointer h-full">
+      <input type="radio" name="style" value="${key}" ${i === 0 ? "checked" : ""} class="sr-only">
+      <div class="${optionCardClasses()} flex flex-col justify-between">
+        <div class="flex items-start justify-between gap-2 mb-4">
+          <div>
+            <p class="font-display font-semibold text-slate-100">${s.name}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${s.tagline}</p>
+          </div>
+          ${badgeMarkup()}
+        </div>
+        <p class="font-mono font-semibold ${s.price === 0 ? "text-slate-400" : "text-indigo-300"}">${formatDelta(s.price)}</p>
+      </div>
+    </label>
+  `).join("");
+}
+
+function getSelected(name) {
+  const el = document.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : null;
+}
+
+function currentSelection() {
+  return {
+    tierKey: getSelected("tier"),
+    gpuKey: getSelected("gpu"),
+    styleKey: getSelected("style"),
+    tier: CONFIG.tiers[getSelected("tier")],
+    gpu: CONFIG.gpus[getSelected("gpu")],
+    style: CONFIG.styles[getSelected("style")]
+  };
+}
+
+function currentTotal(sel) {
+  return sel.tier.price + sel.gpu.price + sel.style.price;
+}
+
+let lastTotal = 0;
+function animateNumber(el, from, to, duration = 350) {
+  const start = performance.now();
+  function step(now) {
+    const progress = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(from + (to - from) * eased);
+    el.textContent = formatHUF(value);
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+function renderSummary() {
+  const sel = currentSelection();
+
+  document.getElementById("rowTierName").textContent = sel.tier.name;
+  document.getElementById("rowTierPrice").textContent = formatHUF(sel.tier.price);
+  document.getElementById("rowCpu").textContent = sel.tier.cpu;
+  document.getElementById("rowRam").textContent = sel.tier.ram;
+  document.getElementById("rowStorage").textContent = sel.tier.storage;
+  document.getElementById("rowPsu").textContent = sel.tier.psu;
+  document.getElementById("rowGpu").textContent = sel.gpu.name;
+  document.getElementById("rowGpuDelta").textContent = formatDelta(sel.gpu.price);
+  document.getElementById("rowStyle").textContent = sel.style.name;
+  document.getElementById("rowStyleDelta").textContent = formatDelta(sel.style.price);
+
+  const total = currentTotal(sel);
+  animateNumber(document.getElementById("totalPrice"), lastTotal, total);
+  lastTotal = total;
+
+  document.getElementById("mobileTotal").textContent = formatHUF(total);
+}
+
+const CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // no O/0/I/1 to avoid ambiguity
+function randomSuffix(len = 4) {
+  let out = "";
+  for (let i = 0; i < len; i++) out += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+  return out;
+}
+
+function generateTicketCode(sel) {
+  return `AP-${sel.tier.code}-${sel.gpu.code}-${sel.style.code}-${randomSuffix()}`;
+}
+
+function showTicket() {
+  const sel = currentSelection();
+  const total = currentTotal(sel);
+  const code = generateTicketCode(sel);
+
+  document.getElementById("ticketCode").textContent = code;
+  document.getElementById("ticketTier").textContent = sel.tier.name;
+  document.getElementById("ticketCpu").textContent = sel.tier.cpu;
+  document.getElementById("ticketRam").textContent = sel.tier.ram;
+  document.getElementById("ticketStorage").textContent = sel.tier.storage;
+  document.getElementById("ticketPsu").textContent = sel.tier.psu;
+  document.getElementById("ticketGpu").textContent = sel.gpu.name;
+  document.getElementById("ticketStyle").textContent = sel.style.name;
+  document.getElementById("ticketTotal").textContent = formatHUF(total);
+
+  document.getElementById("builderView").classList.add("hidden");
+  document.getElementById("ticketView").classList.remove("hidden");
+  document.getElementById("summaryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function resetBuild() {
+  document.querySelectorAll('input[name="tier"]')[0].checked = true;
+  document.querySelectorAll('input[name="gpu"]')[0].checked = true;
+  document.querySelectorAll('input[name="style"]')[0].checked = true;
+  renderSummary();
+  document.getElementById("ticketView").classList.add("hidden");
+  document.getElementById("builderView").classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+let copyResetTimeout;
+async function copyTicketCode() {
+  const code = document.getElementById("ticketCode").textContent;
+  try {
+    await navigator.clipboard.writeText(code);
+  } catch (err) {
+    const ta = document.createElement("textarea");
+    ta.value = code;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  const label = document.getElementById("copyBtnLabel");
+  const original = label.textContent;
+  label.textContent = "Copied!";
+  clearTimeout(copyResetTimeout);
+  copyResetTimeout = setTimeout(() => { label.textContent = original; }, 2000);
+}
+
+function wireBusinessInfo() {
+  document.querySelectorAll(".js-biz-name").forEach(el => el.textContent = CONFIG.business.name);
+  document.querySelectorAll(".js-ig-link").forEach(el => el.href = CONFIG.business.instagramUrl);
+  document.querySelectorAll(".js-ig-handle").forEach(el => el.textContent = CONFIG.business.instagramHandle);
+  document.title = `${CONFIG.business.name} — AM4 Build Configurator`;
+}
+
+function init() {
+  wireBusinessInfo();
+  renderTierOptions();
+  renderGpuOptions();
+  renderStyleOptions();
+  renderSummary();
+
+  document.addEventListener("change", (e) => {
+    if (e.target && e.target.matches('input[type="radio"]')) renderSummary();
+  });
+
+  document.getElementById("generateBtn").addEventListener("click", showTicket);
+  document.getElementById("resetBtn").addEventListener("click", resetBuild);
+  document.getElementById("copyBtn").addEventListener("click", copyTicketCode);
+  document.getElementById("mobileReviewBtn").addEventListener("click", () => {
+    document.getElementById("summaryCard").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+init();
+</script>
+</body>
+</html>
